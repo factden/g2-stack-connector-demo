@@ -1,0 +1,44 @@
+{
+    "title": "G2 to your stack",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "productUrls": {
+            "title": "Competitor G2 review URLs",
+            "description": "One or more G2 product review URLs to monitor.",
+            "type": "array",
+            "editor": "stringList",
+            "prefill": ["https://www.g2.com/products/slack/reviews"]
+        },
+        "maxReviewsPerProduct": {
+            "title": "Max reviews per product",
+            "description": "How many recent reviews to fetch per G2 product before deduping.",
+            "type": "integer",
+            "default": 25,
+            "minimum": 1
+        },
+        "dedupConnector": {
+            "title": "Dedupe store (Supabase connector)",
+            "description": "Optional. Skips reviews already stored in your Supabase and saves new ones.",
+            "type": "string",
+            "resourceType": "mcpConnector",
+            "editor": "resourcePicker",
+            "nullable": true,
+            "mcpServers": [
+                { "url": "*", "tools": { "required": ["execute_sql", "list_projects", "apply_migration"] } }
+            ]
+        },
+        "reportConnector": {
+            "title": "Digest destination (Notion connector)",
+            "description": "Optional. Writes a run digest page to your Notion.",
+            "type": "string",
+            "resourceType": "mcpConnector",
+            "editor": "resourcePicker",
+            "nullable": true,
+            "mcpServers": [
+                { "url": "*", "tools": { "required": ["notion-create-pages"] } }
+            ]
+        }
+    },
+    "required": ["productUrls"]
+}

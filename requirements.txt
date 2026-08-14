@@ -1,0 +1,4 @@
+apify
+apify-client
+mcp>=1.9.0
+httpx
