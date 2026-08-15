@@ -113,7 +113,12 @@ async def sb_dedupe(session, pid, product_slug, reviews):
 
 
 async def notion_digest(session, lines):
-    body = "\\n".join(lines)
+    # Notion renders each block on its own line; join with real paragraph breaks (not literal "\n").
+    parts = [l for l in lines if l]
+    if len(parts) > 2:
+        body = "\n\n".join(parts[:2]) + "\n\n" + "\n\n".join(f"- {p}" for p in parts[2:])
+    else:
+        body = "\n\n".join(parts)
     await call_text(session, "notion-create-pages", {"pages": [{
         "properties": {"title": "G2 monitor digest"},
         "content": body,
