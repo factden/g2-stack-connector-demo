@@ -34,7 +34,9 @@ def _safe(o):
 
 @asynccontextmanager
 async def connect(connector_id: str):
-    url = f"{os.environ['APIFY_MCP_PROXY_URL']}/{connector_id}"
+    # Apify renamed this env var to ACTOR_MCP_CONNECTOR_BASE_URL (Aug 2026); keep the old name as a fallback.
+    base = os.environ.get("ACTOR_MCP_CONNECTOR_BASE_URL") or os.environ["APIFY_MCP_PROXY_URL"]
+    url = f"{base}/{connector_id}"
     headers = {"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"}
     async with httpx.AsyncClient(headers=headers, timeout=60) as http_client:
         async with streamable_http_client(url, http_client=http_client) as streams:
